@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>知乎 SPA 首次进入搜索页回归夹具</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      .Search-container {
+        display: flex;
+        gap: 10px;
+        width: 1000px;
+      }
+
+      .SearchMain {
+        width: 694px;
+      }
+
+      .SearchMain + div {
+        width: 296px;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script>
+      window.GM_addStyle = (css) => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.appendChild(style);
+      };
+    </script>
+    <script src="../../zhihu-action-width-fix.user.js"></script>
+    <script>
+      // 模拟脚本已在推荐页运行，随后知乎通过 SPA 替换为搜索页 DOM。
+      document.querySelector('#app').innerHTML = `
+        <div class="Search-container">
+          <section class="SearchMain">搜索结果</section>
+          <div>大家都在搜</div>
+        </div>
+      `;
+    </script>
+  </body>
+</html>

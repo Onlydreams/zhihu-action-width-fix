@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>知乎操作栏搜索结果回归夹具</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      .SearchResult-Card {
+        width: 600px;
+      }
+
+      .ContentItem-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .RichContent > .ContentItem-actions {
+        margin-bottom: 4px;
+        padding: 8px 16px 6px;
+      }
+
+      .ContentItem-actions.ContentItem-action {
+        gap: 12px;
+        margin-bottom: -10px;
+        padding-bottom: 6px;
+      }
+
+      .SearchItem-time {
+        margin-left: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="Card SearchResult-Card List-item">
+      <div class="ContentItem AnswerItem">
+        <div class="RichContent">
+          <div class="ContentItem-actions">
+            <div class="ContentItem-actions ContentItem-action">
+              <span>赞同 34</span>
+              <button class="ContentItem-action" type="button">7 条评论</button>
+              <span class="ContentItem-action SearchItem-time">13 小时前</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.GM_addStyle = (css) => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.appendChild(style);
+      };
+    </script>
+    <script src="../../zhihu-action-width-fix.user.js"></script>
+  </body>
+</html>
