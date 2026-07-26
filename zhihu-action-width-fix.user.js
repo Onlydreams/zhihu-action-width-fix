@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         知乎操作栏宽度修正
 // @namespace    local.zhihu-action-width-fix
-// @version      0.8.0
+// @version      0.8.1
 // @description  修复知乎美化导致的操作栏错位，以及首次进入搜索页时宽屏布局未生效。
 // @match        https://www.zhihu.com/*
 // @run-at       document-idle
@@ -21,9 +21,9 @@
       display: none !important;
     }
 
-    .TopstoryItem .ContentItem-actions:not(.ContentItem-action),
+    .TopstoryItem .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions),
     .TopstoryItem .RichContent-actions:not(.ContentItem-action),
-    .List-item .ContentItem-actions:not(.ContentItem-action),
+    .List-item .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions),
     .List-item .RichContent-actions:not(.ContentItem-action) {
       box-sizing: border-box !important;
       transform: none !important;
@@ -31,9 +31,9 @@
   `);
 
   const ACTION_SELECTOR = [
-    '.TopstoryItem .ContentItem-actions:not(.ContentItem-action)',
+    '.TopstoryItem .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions)',
     '.TopstoryItem .RichContent-actions:not(.ContentItem-action)',
-    '.List-item .ContentItem-actions:not(.ContentItem-action)',
+    '.List-item .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions)',
     '.List-item .RichContent-actions:not(.ContentItem-action)',
   ].join(',');
 
@@ -74,7 +74,11 @@
 
   const normalizeNestedAction = (actions) => {
     const nested = actions.querySelector(
-      ':scope > .ContentItem-actions.ContentItem-action, :scope > .RichContent-actions.ContentItem-action',
+      [
+        ':scope > .ContentItem-actions.ContentItem-action',
+        ':scope > .RichContent-actions.ContentItem-action',
+        ':scope > .PinToolbar-actions',
+      ].join(','),
     );
     if (!nested) return;
 
@@ -84,6 +88,13 @@
     nested.style.setProperty('margin-left', '0', 'important');
     nested.style.setProperty('margin-right', '0', 'important');
     nested.style.setProperty('transform', 'none', 'important');
+
+    if (nested.classList.contains('PinToolbar-actions')) {
+      // 想法卡片已经由外层操作栏提供正文缩进，内层不再重复增加横向 padding。
+      nested.style.setProperty('padding-left', '0', 'important');
+      nested.style.setProperty('padding-right', '0', 'important');
+      return;
+    }
 
     // 搜索结果的嵌套行会重复继承外层操作栏间距，只保留外层间距。
     nested.style.setProperty('margin-bottom', '0', 'important');

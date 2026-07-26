@@ -5,6 +5,10 @@ const test = require('node:test');
 
 const userscriptPath = path.join(__dirname, '..', 'zhihu-action-width-fix.user.js');
 const userscript = fs.readFileSync(userscriptPath, 'utf8');
+const actionSelectorSource = userscript.slice(
+  userscript.indexOf('const ACTION_SELECTOR'),
+  userscript.indexOf('const CONTENT_SELECTOR'),
+);
 const normalizeNestedActionSource = userscript.slice(
   userscript.indexOf('const normalizeNestedAction'),
   userscript.indexOf('const alignActionBar'),
@@ -35,6 +39,26 @@ test('搜索结果页不会把评论和时间控件扩成整行宽度', () => {
     /:scope\s*>\s*\.ContentItem-actions\.ContentItem-action/,
     '嵌套操作行必须同时具有容器类和单项类',
   );
+});
+
+test('想法操作栏只校正外层并清除内层重复横向缩进', () => {
+  assert.match(
+    actionSelectorSource,
+    /\.ContentItem-actions:not\(\.ContentItem-action\):not\(\.PinToolbar-actions\)/,
+    '想法内层 PinToolbar-actions 不应再次按卡片宽度校正',
+  );
+  assert.match(
+    normalizeNestedActionSource,
+    /:scope\s*>\s*\.PinToolbar-actions/,
+    '想法专用操作栏应作为嵌套操作行归一化',
+  );
+  for (const property of ['padding-left', 'padding-right']) {
+    assert.match(
+      normalizeNestedActionSource,
+      new RegExp(`nested\\.style\\.setProperty\\('${property}',\\s*'0',\\s*'important'\\)`),
+      `想法嵌套操作行应清除重复的 ${property}`,
+    );
+  }
 });
 
 test('搜索页宽屏规则在 SPA 首次进入前已经常驻', () => {
