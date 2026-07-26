@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         知乎操作栏宽度修正
 // @namespace    local.zhihu-action-width-fix
-// @version      0.8.2
-// @description  修复知乎美化导致的操作栏错位，以及首次进入搜索页时宽屏布局未生效。
+// @version      0.8.3
+// @description  修复知乎美化导致的推荐流、内容列表和搜索结果页操作栏错位。
 // @match        https://www.zhihu.com/*
 // @run-at       document-idle
 // @grant        GM_addStyle
@@ -12,15 +12,6 @@
   'use strict';
 
   GM_addStyle(`
-    /* 知乎美化只按首次加载路径注入搜索页规则，常驻规则用于覆盖 SPA 跳转。 */
-    .SearchMain {
-      width: inherit !important;
-    }
-
-    .SearchMain + div {
-      display: none !important;
-    }
-
     .TopstoryItem .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions),
     .TopstoryItem .RichContent-actions:not(.ContentItem-action),
     .List-item .ContentItem-actions:not(.ContentItem-action):not(.PinToolbar-actions),

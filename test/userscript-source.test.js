@@ -61,16 +61,16 @@ test('想法操作栏只校正外层并清除内层重复横向缩进', () => {
   }
 });
 
-test('搜索页宽屏规则在 SPA 首次进入前已经常驻', () => {
-  assert.match(
+test('搜索页宽屏布局交还知乎美化处理', () => {
+  assert.doesNotMatch(
     userscript,
-    /\.SearchMain\s*\{[^}]*width:\s*inherit\s*!important;/s,
-    '搜索主栏应继承容器宽度',
+    /\.SearchMain\s*\{/,
+    '本脚本不应重复注入知乎美化 1.5.23 已维护的搜索主栏规则',
   );
-  assert.match(
+  assert.doesNotMatch(
     userscript,
-    /\.SearchMain\s*\+\s*div\s*\{[^}]*display:\s*none\s*!important;/s,
-    '搜索右栏应由常驻 CSS 隐藏，以覆盖 SPA 首次进入',
+    /\.SearchMain\s*\+\s*div/,
+    '本脚本不应重复隐藏由知乎美化 1.5.23 维护的搜索右栏',
   );
 });
 
