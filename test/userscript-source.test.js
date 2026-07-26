@@ -93,3 +93,21 @@ test('嵌套操作行清除重复继承的纵向样式', () => {
     );
   }
 });
+
+test('搜索展开态的嵌套操作行不会占满外层并把收起按钮挤出', () => {
+  assert.match(
+    normalizeNestedActionSource,
+    /querySelector\(':scope > \.ContentItem-rightButton'\)/,
+    '只应在外层确实存在收起按钮时收窄内层操作行',
+  );
+  assert.match(
+    normalizeNestedActionSource,
+    /nested\.style\.setProperty\('width',\s*'auto',\s*'important'\)/,
+    '搜索结果内层操作行应按按钮内容宽度布局',
+  );
+  assert.match(
+    normalizeNestedActionSource,
+    /nested\.style\.setProperty\('flex-shrink',\s*'1',\s*'important'\)/,
+    '窗口变窄时内层操作行应允许为收起按钮保留空间',
+  );
+});
